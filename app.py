@@ -1,4 +1,5 @@
 import streamlit as st
+import pandas as pd
 
 st.set_page_config(
     page_title="Career Compass AI",
@@ -34,6 +35,11 @@ with col2:
     backlogs=st.slider(
         "Number of Backlogs",0,5,0
     )
+
+BENCHMARK_CGPA = 8.43
+BENCHMARK_TECH = 78.91
+BENCHMARK_SOFT = 77.26
+BENCHMARK_BACKLOGS = 1.01
 
 analyze=st.button("Analyze Profile")
 if analyze:
@@ -79,3 +85,32 @@ if analyze:
             "Risk Level",
             risk
         )
+
+    st.markdown("---")
+    st.subheader("📊 Benchmark Comparison")
+
+    comparison_df = pd.DataFrame({
+        "Metric": [
+            "CGPA",
+            "Technical Skills",
+            "Soft Skills",
+            "Backlogs"
+        ],
+        "Your Score": [
+            cgpa,
+            technical_skill_score,
+            soft_skill_score,
+            backlogs
+        ],
+        "Benchmark": [
+            BENCHMARK_CGPA,
+            BENCHMARK_TECH,
+            BENCHMARK_SOFT,
+            BENCHMARK_BACKLOGS
+        ]
+    })
+
+    st.bar_chart(comparison_df.set_index("Metric"))
+    st.info(
+        "This chart compares the student's profile with the average profile of placed students."
+    )
