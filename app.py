@@ -36,3 +36,46 @@ with col2:
     )
 
 analyze=st.button("Analyze Profile")
+if analyze:
+    employability_score= (
+        (cgpa * 10) * 0.30 +
+        technical_skill_score * 0.35 +
+        soft_skill_score * 0.25 +
+        ((5 - backlogs) * 20) * 0.10
+                          )
+    employability_score = round(employability_score, 2)
+
+    if employability_score >= 85:
+        category = "Highly Employable"
+    elif employability_score >= 70:
+        category = "Moderately Employable"
+    else:
+        category = "Need Improvement"
+
+
+    if backlogs >= 3:
+        risk = "High Risk"
+    elif backlogs >= 1:
+        risk = "Medium Risk"
+    else:
+        risk = "Low Risk"
+
+    st.markdown("---")
+
+    col1,col2,col3=st.columns(3)
+
+    with col1:
+        st.metric(
+            "Employability Score",
+            employability_score
+        )
+    with col2:
+        st.metric(
+            "Category",
+            category
+        )
+    with col3:
+        st.metric(
+            "Risk Level",
+            risk
+        )
